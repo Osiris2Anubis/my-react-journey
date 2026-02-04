@@ -3,7 +3,7 @@ import './App.css'
 
 function App() {
   const [posts, setPosts] = useState([]);
-  const [view, setView] = useState(['home']);
+  const [view, setView] = useState('home');
   const [loading, setLoading] = useState(true);
   const [isDark, setIsDark] = useState(false);
   const lightImg = "/Photo2.jpg";
