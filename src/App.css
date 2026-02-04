@@ -1,0 +1,136 @@
+/* These are your defaults (Light Mode) */
+:root
+{
+    --primary: #f65215;
+    --text-main: #0f111d;
+    --bg-light: #f0b345;
+    --white: #ffffff;
+}
+/* This is the "Override" when .dark-mode is present on the body */
+.App.dark-mode {
+    --primary: #0f172a;
+    --bg-light: #78bddd;
+    --text-main: #f1f5f9;
+    --card-bg: #1e293b;
+}
+/* Apply the variables to your elements */
+.App
+{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--primary);
+    margin: 0;
+}
+
+header
+{
+    background-color: var(--primary);
+    color: var(--text-main);
+    padding: 1rem;
+    text-align: center;
+    margin: 0;
+}
+
+main 
+{
+    width: 95%;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 40px auto; /* This centers the main content box & adds space */
+    background: var(--bg-light); /* variable made in :root */
+    border-radius: 16px; /* Softer, modern corners */
+     /* The "2026 Shadow": Subtle and Layered */
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    overflow: hidden;
+
+}
+
+.card-container 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; /* Space between cards */
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.card
+{
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    background: var(--primary);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease; /* Makes it interactive */
+    word-wrap: break-word;
+}
+
+.App.dark-mode .card {
+  background: var(--card-bg);
+}
+
+.card:hover
+{
+    transform: translateY(-5px); /* Card lifts up when you hover */
+    border-color: var(--primary);
+}
+
+.btn
+{
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.btn:hover
+{
+    opacity: 0.9;
+}
+
+.hero
+{
+    /* Step 1: Size and Background */
+    min-height: 80vh; /* 80% of the screen height */
+    display: flex;
+    align-items: center; /* Centers content vertically */
+    justify-content: center; /* Centers content horizontally */
+    text-align: center;
+
+    /* Step 2: The Image and Overlay */
+    /* Replace the URL with any image address or use a placeholder like Unsplash */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("/Photo2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s;
+    color: white;
+}
+
+.hero-content h1
+{
+    font-size: 3.5rem; /* Large, modern title size */
+    margin-bottom: 1rem;
+    letter-spacing: -1px; /* Tighter letters look more modern */
+}
+
+.hero-content p
+{
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9; /* Slightly faded text for a premium feel */
+}
