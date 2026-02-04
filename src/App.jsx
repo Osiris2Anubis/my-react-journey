@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  const [view, setView] = useState('home');
   const [posts, setPosts] = useState([]);
+  const [view, setView] = useState(['home']);
   const [loading, setLoading] = useState(true);
   const [isDark, setIsDark] = useState(false);
   const lightImg = "/Photo2.jpg";
